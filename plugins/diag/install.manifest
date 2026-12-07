@@ -13,4 +13,5 @@ rewrite  /diag:diag  /diag
 tip  /diag ltk https://ltk.example.com   first time: logs in and remembers ltk
 tip  /diag ltk                           after that: what is wrong with ltk, from the diag alone
 tip  /diag rsqa ingest lag               aim the diag at one question
+tip  @diag-report                        list the known servers
 tip  @diag-report all                    24h issue report for ltk, develop and privateer, as an artifact

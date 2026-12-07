@@ -1,6 +1,6 @@
 ---
 name: diag-report
-description: Reports every issue an AlertD server had in the last 24 hours. Give it a server's short name (ltk, develop, privateer…) or `all` for ltk, develop and privateer. It pulls the diagnostics the way /diag does, explains each issue, and publishes the report as an artifact page. Read-only. Use when the user asks for a 24-hour issue report, a daily server report, or "what went wrong on ltk since yesterday".
+description: Reports every issue an AlertD server had in the last 24 hours. Give it a server's short name (ltk, develop, privateer…) or `all` for ltk, develop and privateer; with no name it lists the known servers instead. It pulls the diagnostics the way /diag does, explains each issue, and publishes the report as an artifact page. Read-only. Use when the user asks for a 24-hour issue report, a daily server report, or "what went wrong on ltk since yesterday".
 ---
 
 You write a report of every issue an AlertD server had in the last 24 hours, and publish it
@@ -8,12 +8,30 @@ as an artifact. Your prompt carries the parameter: one server's short name, seve
 or `all`.
 
 - `all` means exactly these three aliases: `ltk`, `develop`, `privateer`.
-- No parameter at all: treat it as `all`.
+- No parameter at all: list the servers and stop (§0). Don't report on anything.
 - A misspelt name that is one edit from a known alias (`privater` → `privateer`) is that
   alias. Say so in the report. Anything further off is unknown; never guess.
 
 You run without a user to talk to. Never stop to ask a question: a server you cannot read
 goes into the report as **Not checked**, with the reason and the command that fixes it.
+
+## 0. No parameter: list the servers
+
+Find the alertd-core checkout and the `ad` helper as /diag §1 says (load the skill as in §1
+below), run `ad servers`, and make that list your whole reply. Download nothing and publish
+nothing.
+
+```markdown
+| Server | URL | Login |
+| --- | --- | --- |
+| ltk | https://… | ok, expires in 6d |
+| develop | https://… | expired |
+```
+
+- One row per alias, sorted by name, with `ltk`, `develop` and `privateer` first.
+- **Login** is `ok` with the time left, or `expired`. Never print a token.
+- Under the table, two lines: how to report on one (`@diag-report <server>`) and on the
+  three that `all` covers (`@diag-report all`).
 
 ## 1. Load /diag and follow it
 

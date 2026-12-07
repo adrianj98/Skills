@@ -800,3 +800,13 @@
   and privateer when the param is `all`. One page for `all` (my choice) so issues shared by
   servers show once. "privater" in the request read as the `privateer` alias in
   `~/.alertd/servers.json`.
+
+## 2026-12-07 — diag-report lists the servers when given no parameter (v0.2.1)
+
+- `plugins/diag/agents/diag-report.md`: new §0. With no parameter the agent runs `ad servers`
+  and replies with a table of alias, URL and login state (ltk, develop, privateer first), plus
+  how to report on one or on `all`. It downloads and publishes nothing. Before, no parameter
+  meant `all`. Description, both READMEs, install.manifest tip, marketplace and plugin.json
+  updated; version 0.2.0 → 0.2.1.
+  Why: asked for it to start with a list of servers when there is no param. A subagent can't
+  ask the user to pick, so it returns the list and stops (my reading of the request).

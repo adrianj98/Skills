@@ -25,9 +25,12 @@
 The plugin also ships an agent. Ask for it by name with a server, or with `all`:
 
 ```text
+@diag-report
 @diag-report ltk
 @diag-report all
 ```
+
+- **No name** lists the known servers with their URL and login state, and stops there.
 
 - **`all`** is ltk, develop and privateer, read side by side and published as one page.
 - **Every issue in the window**, not the top five. It downloads the archive with `--since 24h`,
