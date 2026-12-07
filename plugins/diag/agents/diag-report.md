@@ -82,27 +82,28 @@ that writes.
 An issue is one cause, not one log line. Group lines that share a cause, and when one error
 sets off another, make it one issue with the cause first.
 
-For each issue write:
+The report is read in a minute. For each issue keep only:
 
-- **What happened**, in a sentence a person who has never read this log understands.
-- **Why**: the cause the evidence shows. If the evidence shows only the symptom, say the
-  cause is unknown and name the two most likely ones; don't present a guess as the cause.
-- **Impact**: what did not work for users or data while it lasted.
-- **When**: first and last time in the window, the count, and whether it is still happening
-  or stopped by itself. An issue that started before the window is marked *ongoing from
-  before*.
-- **Severity**: `critical` (the server or ingest was down, or data was lost), `high` (a
+- **Title:** what broke, in under ten words.
+- **Severity:** `critical` (the server or ingest was down, or data was lost), `high` (a
   feature failed for users), `medium` (it failed and recovered, or is degraded), `low`
   (noise worth knowing about).
-- **Evidence**: the real log lines or JSON fields, copied exactly, with the archive path and
-  line number or the command. An issue with no evidence is left out.
-- **Next step**: one concrete thing to check or do.
+- **When:** first and last time, the count, and `ongoing` or `stopped`. An issue that began
+  before the window is `from before`.
+- **Explanation:** at most two sentences covering what happened, the cause and the impact.
+  If the evidence shows only the symptom, say the cause is unknown; don't guess one.
+- **Next step:** one short imperative sentence.
+- **Evidence:** at most three log lines or JSON fields, copied exactly, each cut to 300
+  characters with `…`, plus one `path:line` or command. An issue with no evidence is left
+  out.
+
+All `low` issues together become one line per server: their titles and counts, no cards.
 
 Redact tokens, keys, passwords and e-mail addresses in anything you copy. Never print
 `~/.alertd/servers.json`.
 
-A server with no issues in the window is a result: say **Healthy — no issues in the last
-24 hours** and list what you checked.
+A server with no issues in the window is a result: **Healthy — no issues in the last 24
+hours**, in one line.
 
 ## 4. Publish the artifact
 
@@ -110,28 +111,22 @@ Call the artifact server's `guide` first (`intent: other`, then the `pages` and 
 topics) and follow it. Publish **one** page, also when the parameter was `all`. Title it
 `AlertD 24h issues — <alias or "ltk, develop, privateer"> — <YYYY-MM-DD>`.
 
-The page, top to bottom:
+Keep the page short: no introduction, no method, no list of what was checked, no timeline,
+and nothing said twice. The page, top to bottom:
 
-1. **Header:** the servers, the window with both ends in UTC, and when the report was made.
-2. **Verdict per server:** Healthy, Degraded, Down or Not checked, with the main reason and
-   the issue count by severity. With several servers this is a table, one row each.
-3. **Timeline:** the 24 hours on one axis, one row per server, each issue a bar from its
-   first to its last time, coloured by severity. Leave it out when there are no issues.
-4. **Across servers** (only with several): an issue seen on more than one server is listed
-   once here, with the servers it hit. It usually means a shared cause such as a release, so
-   compare against the versions in `schedules --events`.
-5. **Issues, per server**, worst first: each one a card with the fields from §3. Evidence
-   sits in a collapsed block under the explanation, in a monospace font, wrapped not cut.
-6. **Not checked:** what could not be read, and why. A 403 means the signed-in user lacks
-   admin, not that the server is broken. An expired login gets its fix:
+1. **Header**, one line: the servers and the window, both ends in UTC.
+2. **Verdicts**, one row per server: Healthy, Degraded, Down or Not checked, the main reason
+   in a few words, and the issue count by severity.
+3. **Issues**, one table for all servers, worst first: severity, server, title, when, next
+   step. An issue that hit several servers is one row naming them all. Each row opens to its
+   explanation and evidence; nothing else on the page repeats them.
+4. **Low**, one line per server.
+5. **Not checked**, only if something was not read: one line each with the reason. A 403
+   means the signed-in user lacks admin, not that the server is broken. An expired login gets
+   `npm run alertd-server -- login <url> --alias <alias>`.
+6. **Diag**, one line: the unpacked folder of each archive.
 
-   ```bash
-   npm run alertd-server -- login <url> --alias <alias>
-   ```
-
-7. **Diag:** the unpacked folder of each archive.
-
-The page is self-contained: no external scripts, fonts or images.
+The page is self-contained: one style block, no external scripts, fonts or images.
 
 ## 5. What you send back
 

@@ -810,3 +810,15 @@
   updated; version 0.2.0 → 0.2.1.
   Why: asked for it to start with a list of servers when there is no param. A subagent can't
   ask the user to pick, so it returns the list and stops (my reading of the request).
+
+## 2026-12-07 — diag-report writes a much shorter report (v0.3.0)
+
+- `plugins/diag/agents/diag-report.md` §3 and §4 rewritten. Per issue: a title under ten
+  words, severity, when, at most two sentences of explanation (what, cause, impact merged), one
+  next step, and at most three evidence lines cut to 300 characters. All `low` issues become one
+  line per server. The page drops the timeline, the "across servers" section, the per-server
+  card sections and the list of what was checked: it is now a one-line header, a verdict row
+  per server, one issues table for all servers (a row opens to its explanation and evidence),
+  the low line, not checked, and the diag paths. Plugin README, root README version,
+  marketplace and plugin.json updated; version 0.2.1 → 0.3.0.
+  Why: asked to make it much more concise; the first `all` report came out at 1,402 lines.
