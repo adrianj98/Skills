@@ -39,6 +39,8 @@ The plugin also ships an agent. Ask for it by name with a server, or with `all`:
   server, title, when, next step). A row opens to two sentences of explanation and at most three
   log lines. Low-severity noise is one line per server. Its reply is only the link and the
   verdicts.
+- **Shareable.** The page is plain HTML and CSS (no SVG, images or scripts), and account ids,
+  IPs, hostnames, e-mails and secrets are redacted from the evidence.
 - **It never asks.** A server it cannot read (unknown name, expired login, no admin) is listed
   under **Not checked** with the command that fixes it.
 

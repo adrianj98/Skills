@@ -99,8 +99,10 @@ The report is read in a minute. For each issue keep only:
 
 All `low` issues together become one line per server: their titles and counts, no cards.
 
-Redact tokens, keys, passwords and e-mail addresses in anything you copy. Never print
-`~/.alertd/servers.json`.
+The page may be shared outside the company, so redact in anything you copy: tokens, keys,
+passwords, e-mail addresses, AWS account ids, IP addresses and database or internal
+hostnames (`<account>`, `<ip>`, `<host>`). Write ANSI colour codes out of log lines. Never
+print `~/.alertd/servers.json`.
 
 A server with no issues in the window is a result: **Healthy — no issues in the last 24
 hours**, in one line.
@@ -126,7 +128,16 @@ and nothing said twice. The page, top to bottom:
    `npm run alertd-server -- login <url> --alias <alias>`.
 6. **Diag**, one line: the unpacked folder of each archive.
 
-The page is self-contained: one style block, no external scripts, fonts or images.
+The page must pass the review for sharing outside the organization, which refuses a page
+it cannot read as plain text and markup. So it is HTML and one `<style>` block, nothing
+else:
+
+- No `<svg>`, `<img>`, `<canvas>`, `<picture>`, `<video>`, `<audio>`, `<iframe>`, `<object>`
+  or `<embed>`, no `data:` URI, no `url(` in the CSS, no `<script>`, no `<link>`.
+- Anything drawn (a severity dot, a bar) is a `<span>` or `<div>` with a background colour.
+- A row opens with `<details>`, which needs no script.
+- One document written once: one `<head>`, one `<body>`, one set of styles. With `all`, do
+  not build a page per server and join them.
 
 ## 5. What you send back
 

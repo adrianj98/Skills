@@ -822,3 +822,17 @@
   the low line, not checked, and the diag paths. Plugin README, root README version,
   marketplace and plugin.json updated; version 0.2.1 → 0.3.0.
   Why: asked to make it much more concise; the first `all` report came out at 1,402 lines.
+
+## 2026-12-07 — diag-report pages are plain HTML so they can be shared (v0.3.1)
+
+- `plugins/diag/agents/diag-report.md` §4: the page is HTML and one `<style>` block only. No
+  `<svg>`, `<img>`, `<canvas>`, media, frames, `data:` URIs, `url(` in CSS, `<script>` or
+  `<link>`; drawn marks are coloured spans, rows open with `<details>`; one document, not a
+  page per server joined together. §3: also redact AWS account ids, IP addresses and
+  internal hostnames, and strip ANSI colour codes from log lines.
+  Why: the first `all` report (1,402 lines) was refused by claude.ai's review for public
+  sharing ("couldn't be reviewed… use JPEG, PNG, GIF, or WebP"). A scan of the page found no
+  `data:` URI, image, media or frame; the only image-like element was one inline `<svg>`
+  timeline in the develop section, so that is the suspected cause, not a proven one. The scan
+  also found the page was three separately styled reports joined, and that log evidence
+  carried account ids, internal IPs and an RDS hostname.
