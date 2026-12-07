@@ -112,12 +112,15 @@ claude plugin install doubt@adrianj98-skills
 
 [Full README →](plugins/doubt/README.md)
 
-### [`diag`](plugins/diag) · v0.1.4
+### [`diag`](plugins/diag) · v0.2.0
 
 `/diag <name>` — pull an AlertD server's diagnostics with alertd-core's `npm run alertd-server`
 and say what is wrong with it. Give a name's URL once and it is remembered, so `/diag ltk` is
 enough after that. With only a name, it works out the problem from the diagnostics alone and
 starts the report with **Healthy**, **Degraded** or **Down**. It is read-only.
+
+It also ships the `diag-report` agent: give it a server name, or `all` for ltk, develop and
+privateer, and it publishes every issue from the last 24 hours, explained, as an artifact page.
 
 ```bash
 claude plugin install diag@adrianj98-skills

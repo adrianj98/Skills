@@ -780,3 +780,23 @@
   strengthens tests. JS/TS only (asked to drop Python/mutmut). Took one-file-at-a-time, commit per
   step, ~one test per code path, and the assertion anti-pattern list from SDiamante13's
   refactor-tests skill (credited in the plugin README).
+
+## 2026-12-07 — diag ships a `diag-report` agent (v0.2.0)
+
+- `plugins/diag/agents/diag-report.md`: new agent. Takes a server's short name or `all`
+  (= ltk, develop, privateer; also the default with no parameter). Loads `/diag` with the
+  Skill tool and follows it, with these differences: `fs download --since 24h` in the
+  foreground, no preliminary report, never asks or starts a browser login (the server goes
+  under **Not checked** with the login command), every issue in the window instead of five.
+  Groups log lines into issues by cause; each issue gets what/why/impact/when/severity/
+  evidence/next step. Publishes one artifact page (verdict per server, 24h timeline, issues
+  across servers, issues per server, not checked, diag paths) and replies with only the link
+  and verdicts. Falls back to an HTML file under `~/.alertd/diag/reports/` when no artifact
+  tool is available. No `tools:` line, so it inherits Skill, Bash and the artifact MCP tools.
+- `install.manifest` copies the agent to `agents/diag-report.md`; plugin.json, marketplace,
+  root README and plugin README updated; version 0.1.4 → 0.2.0.
+  Why: asked for an agent that uses `/diag` to look at all the issues a server had in the last
+  24 hours, explains them, and makes a report as an artifact, running against ltk, develop
+  and privateer when the param is `all`. One page for `all` (my choice) so issues shared by
+  servers show once. "privater" in the request read as the `privateer` alias in
+  `~/.alertd/servers.json`.

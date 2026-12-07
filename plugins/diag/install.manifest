@@ -5,6 +5,7 @@ name   Diag
 about  Pulls an AlertD server's diagnostics by short name and says what is wrong with it.
 
 file   skills/diag/SKILL.md  skills/diag/SKILL.md  /diag
+file   agents/diag-report.md  agents/diag-report.md  the 24-hour issue report agent
 
 # Outside the plugin system there is no /plugin:skill namespace.
 rewrite  /diag:diag  /diag
@@ -12,3 +13,4 @@ rewrite  /diag:diag  /diag
 tip  /diag ltk https://ltk.example.com   first time: logs in and remembers ltk
 tip  /diag ltk                           after that: what is wrong with ltk, from the diag alone
 tip  /diag rsqa ingest lag               aim the diag at one question
+tip  @diag-report all                    24h issue report for ltk, develop and privateer, as an artifact

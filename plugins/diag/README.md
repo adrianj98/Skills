@@ -20,6 +20,25 @@
   `~/projects/alertd-core.git` worktree, `develop` first.
 - **Read-only.** It never calls a route that writes unless you ask for that exact action.
 
+## `diag-report`: the last 24 hours, as an artifact
+
+The plugin also ships an agent. Ask for it by name with a server, or with `all`:
+
+```text
+@diag-report ltk
+@diag-report all
+```
+
+- **`all`** is ltk, develop and privateer, read side by side and published as one page.
+- **Every issue in the window**, not the top five. It downloads the archive with `--since 24h`,
+  reads the live server, and groups log lines into issues by cause.
+- **Each issue is explained:** what happened, why, the impact, when and how often, a severity,
+  the evidence copied exactly, and a next step.
+- **One artifact page:** a verdict per server, a 24-hour timeline, issues shared across servers,
+  then the issues per server. Its reply is only the link and the verdicts.
+- **It never asks.** A server it cannot read (unknown name, expired login, no admin) is listed
+  under **Not checked** with the command that fixes it.
+
 ```bash
 claude plugin install diag@adrianj98-skills
 ```
