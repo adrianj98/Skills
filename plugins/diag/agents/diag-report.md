@@ -82,7 +82,10 @@ that writes.
 An issue is one cause, not one log line. Group lines that share a cause, and when one error
 sets off another, make it one issue with the cause first.
 
-The report is read in a minute. For each issue keep only:
+The report is read in a minute, so each issue has two parts: a row that is always
+visible, and a diagnostic that stays folded until someone opens it.
+
+**The row:**
 
 - **Title:** what broke, in under ten words.
 - **Severity:** `critical` (the server or ingest was down, or data was lost), `high` (a
@@ -90,14 +93,24 @@ The report is read in a minute. For each issue keep only:
   (noise worth knowing about).
 - **When:** first and last time, the count, and `ongoing` or `stopped`. An issue that began
   before the window is `from before`.
-- **Explanation:** at most two sentences covering what happened, the cause and the impact.
-  If the evidence shows only the symptom, say the cause is unknown; don't guess one.
 - **Next step:** one short imperative sentence.
-- **Evidence:** at most three log lines or JSON fields, copied exactly, each cut to 300
-  characters with `…`, plus one `path:line` or command. An issue with no evidence is left
-  out.
 
-All `low` issues together become one line per server: their titles and counts, no cards.
+**The diagnostic**, one for every issue, `low` ones too. It is what `/diag` would report
+if asked about this one error:
+
+- **What happened:** two or three sentences a person who has never read this log
+  understands.
+- **Cause:** the first error in the chain, not the loudest one, and how it led to the rest.
+  If the evidence shows only the symptom, say the cause is unknown and name the two most
+  likely ones; don't present a guess as the cause.
+- **Impact:** what did not work for users or data while it lasted.
+- **Pattern:** when it happens (every run, after a restart, at one hour, under load), and
+  what else was going on at the first occurrence: a deploy, a restart, an ingest run.
+- **Evidence:** as /diag §5: the first occurrence, a typical one, and any stack trace or
+  cause line, copied exactly, each with its `path:line` or command. At most 15 lines in
+  all, each cut to 300 characters with `…`. An issue with no evidence is left out.
+- **Checked and ruled out:** a line for anything you looked at that turned out not to be
+  the cause. Leave it out if there is nothing.
 
 The page may be shared outside the company, so redact in anything you copy: tokens, keys,
 passwords, e-mail addresses, AWS account ids, IP addresses and database or internal
@@ -106,23 +119,6 @@ print `~/.alertd/servers.json`.
 
 A server with no issues in the window is a result: **Healthy — no issues in the last 24
 hours**, in one line.
-
-### The diagnostic, per server
-
-The issues say what happened in the window. The diagnostic says what state the server is in
-now: the report `/diag <server>` would give, from the reads you already made. Make no extra
-downloads for it. One per server, also for a healthy one:
-
-- **Verdict**, as /diag §5: Healthy, Degraded or Down, with the main reason.
-- **State**, a small table, one row each with its value and `ok` or `not ok`: health,
-  version and last restart (`schedules --events`), ingest (running or not, last success, last
-  error), schedules (how many, how many failed or overdue), data dir (used against quota),
-  memory.
-- **Findings**, up to five, worst first, in /diag §5's form: what is wrong, since when, and
-  its evidence. A finding that is already an issue in the table is one line naming that
-  issue, not a second copy of its evidence.
-
-A server that could not be read has no diagnostic; it is under **Not checked**.
 
 ## 4. Publish the artifact
 
@@ -137,16 +133,14 @@ and nothing said twice. The page, top to bottom:
 2. **Verdicts**, one row per server: Healthy, Degraded, Down or Not checked, the main reason
    in a few words, and the issue count by severity.
 3. **Issues**, one table for all servers, worst first: severity, server, title, when, next
-   step. An issue that hit several servers is one row naming them all. Each row opens to its
-   explanation and evidence; nothing else on the page repeats them.
-4. **Low**, one line per server.
-5. **Diagnostics**, one `<details>` per server, closed when the page loads. Its `<summary>`
-   is the server name and its verdict; inside is that server's diagnostic from §3. Nothing
-   of it shows until it is opened.
-6. **Not checked**, only if something was not read: one line each with the reason. A 403
+   step. An issue that hit several servers is one row naming them all.
+4. **The diagnostic of each issue**, folded directly under its row in a `<details>` that is
+   closed when the page loads. Its `<summary>` is the word "Diagnostic"; nothing of it shows
+   until it is opened, and nothing else on the page repeats it.
+5. **Not checked**, only if something was not read: one line each with the reason. A 403
    means the signed-in user lacks admin, not that the server is broken. An expired login gets
    `npm run alertd-server -- login <url> --alias <alias>`.
-7. **Diag**, one line: the unpacked folder of each archive.
+6. **Diag**, one line: the unpacked folder of each archive.
 
 The page must pass the review for sharing outside the organization, which refuses a page
 it cannot read as plain text and markup. So it is HTML and one `<style>` block, nothing

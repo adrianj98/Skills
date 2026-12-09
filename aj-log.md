@@ -847,3 +847,13 @@
   server name and verdict as its summary. Plugin README, root README version, marketplace and
   plugin.json updated; version 0.3.1 → 0.4.0.
   Why: asked for the report to also give a diagnostic report for each server, folded up.
+
+## 2026-12-08 — diag-report's folded diagnostic is per error, not per server (v0.5.0)
+
+- `plugins/diag/agents/diag-report.md` §3: each issue is now a visible row (title, severity,
+  when, next step) plus a folded diagnostic (what happened, cause, impact, pattern, up to 15
+  evidence lines, checked and ruled out). `low` issues get a row and a diagnostic too, so the
+  separate "Low" line is gone. The per-server diagnostic added in v0.4.0 is removed. §4: the
+  diagnostic sits in a closed `<details>` directly under its row. Plugin README, root README
+  version, marketplace and plugin.json updated; version 0.4.0 → 0.5.0.
+  Why: the user clarified "for each error" after v0.4.0 folded a diagnostic per server.

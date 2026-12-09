@@ -36,12 +36,10 @@ The plugin also ships an agent. Ask for it by name with a server, or with `all`:
 - **Every issue in the window**, not the top five. It downloads the archive with `--since 24h`,
   reads the live server, and groups log lines into issues by cause.
 - **Short.** One page read in a minute: a verdict per server, then one table of issues (severity,
-  server, title, when, next step). A row opens to two sentences of explanation and at most three
-  log lines. Low-severity noise is one line per server. Its reply is only the link and the
-  verdicts.
-- **A diagnostic per server, folded.** Under the issues, each server has a closed block with
-  what `/diag` would report now: the verdict, a state table (health, version, ingest, schedules,
-  data dir, memory) and up to five findings.
+  server, title, when, next step). Its reply is only the link and the verdicts.
+- **A diagnostic for each error, folded.** Under every row is a closed block with what `/diag`
+  would say about that one error: what happened, the cause, the impact, the pattern, the
+  evidence (up to 15 log lines) and what was ruled out.
 - **Shareable.** The page is plain HTML and CSS (no SVG, images or scripts), and account ids,
   IPs, hostnames, e-mails and secrets are redacted from the evidence.
 - **It never asks.** A server it cannot read (unknown name, expired login, no admin) is listed
