@@ -836,3 +836,14 @@
   timeline in the develop section, so that is the suspected cause, not a proven one. The scan
   also found the page was three separately styled reports joined, and that log evidence
   carried account ids, internal IPs and an RDS hostname.
+
+## 2026-12-08 — diag-report adds a folded diagnostic per server (v0.4.0)
+
+- `plugins/diag/agents/diag-report.md`: §3 gains "The diagnostic, per server": the report
+  `/diag <server>` would give now (verdict, a state table for health, version and last
+  restart, ingest, schedules, data dir, memory, and up to five findings), built from the reads
+  already made. A finding that is already an issue in the table is one line pointing at it.
+  §4 gains a **Diagnostics** section: one `<details>` per server, closed on load, with the
+  server name and verdict as its summary. Plugin README, root README version, marketplace and
+  plugin.json updated; version 0.3.1 → 0.4.0.
+  Why: asked for the report to also give a diagnostic report for each server, folded up.

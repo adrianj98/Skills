@@ -107,6 +107,23 @@ print `~/.alertd/servers.json`.
 A server with no issues in the window is a result: **Healthy — no issues in the last 24
 hours**, in one line.
 
+### The diagnostic, per server
+
+The issues say what happened in the window. The diagnostic says what state the server is in
+now: the report `/diag <server>` would give, from the reads you already made. Make no extra
+downloads for it. One per server, also for a healthy one:
+
+- **Verdict**, as /diag §5: Healthy, Degraded or Down, with the main reason.
+- **State**, a small table, one row each with its value and `ok` or `not ok`: health,
+  version and last restart (`schedules --events`), ingest (running or not, last success, last
+  error), schedules (how many, how many failed or overdue), data dir (used against quota),
+  memory.
+- **Findings**, up to five, worst first, in /diag §5's form: what is wrong, since when, and
+  its evidence. A finding that is already an issue in the table is one line naming that
+  issue, not a second copy of its evidence.
+
+A server that could not be read has no diagnostic; it is under **Not checked**.
+
 ## 4. Publish the artifact
 
 Call the artifact server's `guide` first (`intent: other`, then the `pages` and `design`
@@ -123,10 +140,13 @@ and nothing said twice. The page, top to bottom:
    step. An issue that hit several servers is one row naming them all. Each row opens to its
    explanation and evidence; nothing else on the page repeats them.
 4. **Low**, one line per server.
-5. **Not checked**, only if something was not read: one line each with the reason. A 403
+5. **Diagnostics**, one `<details>` per server, closed when the page loads. Its `<summary>`
+   is the server name and its verdict; inside is that server's diagnostic from §3. Nothing
+   of it shows until it is opened.
+6. **Not checked**, only if something was not read: one line each with the reason. A 403
    means the signed-in user lacks admin, not that the server is broken. An expired login gets
    `npm run alertd-server -- login <url> --alias <alias>`.
-6. **Diag**, one line: the unpacked folder of each archive.
+7. **Diag**, one line: the unpacked folder of each archive.
 
 The page must pass the review for sharing outside the organization, which refuses a page
 it cannot read as plain text and markup. So it is HTML and one `<style>` block, nothing
